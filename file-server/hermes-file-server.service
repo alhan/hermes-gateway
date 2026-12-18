@@ -1,0 +1,24 @@
+# Example systemd user unit for the Hermes file server.
+# Install:
+#   install -m 600 /dev/null ~/.config/systemd/user/hermes-file-server.env
+#   # put HERMES_FILE_KEY=<random> (or HERMES_API_KEY=<API_SERVER_KEY>) and optionally HERMES_FILE_ROOT=<dir> in that file
+#   mkdir -p ~/.config/systemd/user
+#   cp hermes-file-server.service ~/.config/systemd/user/
+#   # edit WorkingDirectory / ExecStart paths below, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now hermes-file-server
+#   systemctl --user status hermes-file-server
+
+[Unit]
+Description=Hermes Gateway file server (md/txt report backend)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/hermes-gateway/file-server
+EnvironmentFile=%h/.config/systemd/user/hermes-file-server.env
+ExecStart=%h/hermes-gateway/file-server/.venv/bin/uvicorn file_server:app --host 0.0.0.0 --port 8643
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

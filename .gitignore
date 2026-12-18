@@ -1,0 +1,37 @@
+# Build artifacts
+build/
+.kotlin/
+.dart_tool/
+.flutter-plugins-dependencies
+**/node_modules/
+
+# IDE / local
+.idea/
+*.iml
+.vscode/
+local.properties
+
+# Signing material — never committed
+**/key.properties
+**/*.jks
+**/*.keystore
+
+# Secrets
+.env
+*.env.local
+file-server/.key
+
+# Python
+file-server/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+uv.lock.bak
+
+# Local leftovers
+_temp/
+active_roots/
+hosted-hashes/
+docs/.bak/
+*.log
+.DS_Store

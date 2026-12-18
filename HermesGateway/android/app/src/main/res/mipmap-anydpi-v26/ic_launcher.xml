@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tam-tasma (full-bleed) sanat: on katman 108dp'yi doldurur, arka plan
+     yalnizca launcher yakinlastirmasinda kenardan sizarsa gorunur.
+     Kaynak: docs/hermes-gateway-logo.png (scripts/make_launcher_icons.sh) -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>

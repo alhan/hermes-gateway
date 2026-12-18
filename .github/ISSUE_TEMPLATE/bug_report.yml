@@ -1,0 +1,77 @@
+name: Bug report
+description: Something in the app, file server or scripts does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please redact API keys, tailnet addresses and session contents from logs and screenshots.
+        Questions about Hermes Agent itself belong in the Hermes Agent docs/community.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown at the bottom of the Settings screen (e.g. 0.9.0+41)
+      placeholder: 0.9.0+41
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Android app
+        - file-server
+        - scripts (QR / emulator / icons)
+        - server (nginx sample)
+        - docs
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version / device
+      placeholder: Android 16, Pixel 8
+  - type: dropdown
+    id: network
+    attributes:
+      label: How do you reach the server?
+      options:
+        - Tailscale directly (http://100.x.y.z:8642)
+        - Reverse proxy with TLS
+        - Emulator with adb reverse
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots (redacted)
+      description: Output of `flutter analyze`, pytest, server logs or a screenshot with secrets removed
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues for the same problem
+          required: true
+        - label: I removed API keys, tailnet addresses and personal data from this report
+          required: true
