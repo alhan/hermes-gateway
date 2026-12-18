@@ -74,8 +74,8 @@ kotlin {
 
 dependencies {
     // 0.8.0 — fln desugaring bağımlılığı (sürüm plugin'inkle aynı).
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
-    implementation("androidx.appcompat:appcompat:1.7.1")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    implementation("androidx.appcompat:appcompat:1.8.0")
 }
 
 flutter {
